@@ -1,7 +1,7 @@
 // AUTOPLAY music.html
 window.addEventListener('load', () => {
   try {
-    const myMusic = new Audio('/sound/until you choose me SOUND.mp3');
+    const myMusic = new Audio('./sound/until%20you%20choose%20me%20SOUND.mp3');
     myMusic.volume = 0.4; 
     myMusic.loop = true;
 
