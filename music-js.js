@@ -1,28 +1,22 @@
-// AUTOPLAY music.html
-window.addEventListener('load', () => {
-  try {
-    const myMusic = new Audio('./sound/until%20you%20choose%20me%20SOUND.mp3');
-    myMusic.volume = 0.4; 
-    myMusic.loop = true;
 
-    // Recuperar volumen guardado
-    const savedVolume = localStorage.getItem('musicVolume');
-    if (savedVolume !== null) {
-      myMusic.volume = parseFloat(savedVolume);
-    }
+const myMusic = new Audio('./sound/until%20you%20choose%20me%20SOUND.mp3');
 
-    // Escuchar cambios de volumen desde localStorage
-    window.addEventListener('storage', (e) => {
-      if (e.key === 'musicVolume') {
-        myMusic.volume = parseFloat(e.newValue);
-      }
-    });
+myMusic.volume = 0.4;
+myMusic.loop = true;
 
-    myMusic.play().catch(err => {
-      console.log('Error', err);
-    });
+const savedVolume = localStorage.getItem('musicVolume');
+if (savedVolume !== null) {
+  myMusic.volume = parseFloat(savedVolume);
+}
 
-  } catch (error) {
-    console.error('Error', error);
+window.addEventListener('storage', (e) => {
+  if (e.key === 'musicVolume' && e.newValue !== null) {
+    myMusic.volume = parseFloat(e.newValue);
   }
+});
+
+document.getElementById('play-button').addEventListener('click', () => {
+  myMusic.play().catch(err => {
+    console.error('Error playing music:', err);
+  });
 });
