@@ -1,0 +1,14 @@
+body {
+    font-size: 18px;
+    
+}
+
+#title {
+    font-weight: bold; 
+    font-size: 22px;
+}
+
+#date {
+    font-style: italic;
+    font-size: 15px;
+}

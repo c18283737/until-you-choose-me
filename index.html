@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link href='style.css' rel='stylesheet'>
+    
+    <meta charset="UTF-8" />
+    <title>hi !!!</title>
+</head>
+<body>
+<div id="entry-text">
+    <h3>𝓱𝓲<br>if you click yes sound will autoplay i hope that's ok</h3>
+    <p></p>
+    <button onclick="redirectToPages(event)" id="enter-button">yes</button>
+</div>
+
+<script>
+  window.addEventListener('load', () => {
+    const myMusic = new Audio('/anosubarashii.mp3');
+    myMusic.loop = true; 
+    myMusic.play().catch(err => {
+      console.log('no audio i think', err);
+    });
+  });
+
+  function redirectToPages(event) {
+    event.preventDefault();
+    const features = 'width=100,height=100,left=100,top=100';
+    window.open('music.html', 'musicWindow', features);
+    window.location.href = 'main.html';
+  }
+</script>
+</body>
+</html>
